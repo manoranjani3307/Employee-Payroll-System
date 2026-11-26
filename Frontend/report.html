@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll System - Reports</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="report-page">
+
+    <div class="sidebar">
+    <h2>💼 Payroll System</h2>
+
+    <a href="dashboard.html">▦ Dashboard</a>
+    <a href="employee.html">♙ Employees</a>
+    <a href="attendance.html">📅 Attendance</a>
+    <a href="payroll.html">💰 Payroll</a>
+    <a href="report.html" class="active">📊 Reports</a>
+    <a href="#" onclick="logout(); return false;">⇥ Logout</a>
+</div>
+
+    <div class="main">
+
+        <h1>Payroll Reports</h1>
+        <p>View employee salary reports</p>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Total Employees</h3>
+                <h2 id="totalEmployees">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Processed Salaries</h3>
+                <h2 id="totalRecords">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Total Salary</h3>
+                <h2 id="totalSalary">₹0</h2>
+            </div>
+
+        </div>
+
+        <div class="employee-list">
+
+            <h2>Employee Salary Report</h2>
+
+            <label>Select Month:</label>
+            <input type="month" id="filterMonth">
+
+            <button class="add-btn" onclick="printReport()">
+                Print Report
+            </button>
+
+            <br><br>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Month</th>
+                        <th>Basic Salary</th>
+                        <th>Allowance</th>
+                        <th>Deduction</th>
+                        <th>Net Salary</th>
+                    </tr>
+                </thead>
+
+                <tbody id="reportList"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="report.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>

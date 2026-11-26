@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll System - Employees</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>💼 Payroll System</h2>
+        <a href="dashboard.html">▦ Dashboard</a>
+        <a href="employee.html" class="active">♙ Employees</a>
+        <a href="attendance.html">▣ Attendance</a>
+        <a href="payroll.html">▤ Payroll</a>
+        <a href="report.html">▥ Salary Reports</a>
+        <a href="#" onclick="logout(); return false;">⇥ Logout</a>
+    </div>
+
+    <div class="main">
+
+        <div class="dashboard-header">
+            <div>
+                <h1>Employee Management</h1>
+                <p>Manage employee information and maintain staff records.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4>Administrator</h4>
+                    <span>System Admin</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="employee-banner">
+            <div>
+                <h2>Employee Information</h2>
+                <p>Register and maintain employee details in one place.</p>
+            </div>
+            <div class="employee-banner-icon">👥</div>
+        </div>
+
+        <!-- Employee Registration Form -->
+        <div class="employee-form">
+
+            <h2>➕ Add New Employee</h2>
+
+            <form id="employeeForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Employee ID</label>
+                        <input type="text" id="empId" placeholder="Enter Employee ID" required>
+                    </div>
+
+                    <div>
+                        <label>Employee Name</label>
+                        <input type="text" id="empName" placeholder="Enter Full Name" required>
+                    </div>
+
+                    <div>
+                        <label>Email Address</label>
+                        <input type="email" id="empEmail" placeholder="Enter Email" required>
+                    </div>
+
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="tel" id="empPhone" placeholder="Enter Phone Number" required>
+                    </div>
+
+                    <div>
+                        <label>Department</label>
+                        <select id="empDepartment" required>
+                            <option value="">Select Department</option>
+                            <option>IT</option>
+                            <option>HR</option>
+                            <option>Finance</option>
+                            <option>Marketing</option>
+                            <option>Sales</option>
+                        </select>
+                    </div>
+
+                    <div>
+    <label>Employment Type</label>
+    <select id="empType" required>
+        <option value="">Select Employee Type</option>
+        <option value="Permanent">Permanent</option>
+        <option value="Contract">Contract</option>
+        <option value="Temporary">Temporary</option>
+    </select>
+</div>
+
+                    <div>
+                        <label>Joining Date</label>
+                        <input type="date" id="empDate" required>
+                    </div>
+
+                    <div>
+                        <label>Basic Salary</label>
+                        <input type="number" id="empSalary" placeholder="Enter Salary" min="0" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="submitBtn">Add Employee</button>
+
+            </form>
+        </div>
+
+        <!-- Employee Table -->
+        <div class="employee-table">
+
+            <h2>📋 Employee Records</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Joining Date</th>
+                            <th>Salary</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage">No employee records found. Add your first employee!</p>
+
+        </div>
+
+    </div>
+
+    <script src="employee.js"></script>
+    <script src="auth.js"></script>
+
+</body>
+</html>

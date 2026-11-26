@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll System - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>💼 Payroll System</h2>
+
+        <a href="dashboard.html" class="active">▦ Dashboard</a>
+        <a href="employee.html">♙ Employees</a>
+        <a href="attendance.html">▣ Attendance</a>
+        <a href="payroll.html">▤ Payroll</a>
+        <a href="report.html">▥ Salary Reports</a>
+        <a href="#" onclick="logout(); return false;">⇥ Logout</a>
+        
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <!-- Top Header -->
+        <div class="dashboard-header">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Welcome back! Here's your payroll summary.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+                <div>
+                    <h4>Administrator</h4>
+                    <span>System Admin</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Date -->
+        <div class="date-section">
+            <span>📅 Today: <strong id="currentDate"></strong></span>
+        </div>
+
+        <!-- Statistics -->
+        <h2 class="section-title">Employee Statistics</h2>
+
+        <div class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <div class="card-icon">👥</div>
+                <h3>Total Employees</h3>
+                <h2 id="totalEmployees">0</h2>
+                <p>Registered employees</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">🏢</div>
+                <h3>Permanent Employees</h3>
+                <h2 id="permanentEmployees">0</h2>
+                <p>Full-time staff</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">📋</div>
+                <h3>Contract Employees</h3>
+                <h2 id="contractEmployees">0</h2>
+                <p>Contract staff</p>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="card-icon">⏳</div>
+                <h3>Temporary Employees</h3>
+                <h2 id="temporaryEmployees">0</h2>
+                <p>Temporary staff</p>
+            </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+        <h2 class="section-title">Quick Actions</h2>
+
+        <div class="quick-actions">
+            <a href="employee.html">＋ Add Employee</a>
+            <a href="attendance.html">▣ Manage Attendance</a>
+            <a href="payroll.html">₹ Process Salary</a>
+            <a href="report.html">▤ View Reports</a>
+        </div>
+
+        <!-- Information Section -->
+        <div class="welcome-panel">
+            <h2>Employee Payroll Management System</h2>
+            <p>
+                Manage employee information, monitor attendance,
+                process monthly salaries and generate payroll reports
+                through a centralized management platform.
+            </p>
+        </div>
+
+        <footer class="dashboard-footer">
+            Employee Payroll Management System | Admin Dashboard
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            let employees =
+                JSON.parse(localStorage.getItem("employees")) || [];
+
+            document.getElementById("totalEmployees").textContent =
+                employees.length;
+
+            document.getElementById("permanentEmployees").textContent =
+                employees.filter(emp => emp.type === "Permanent").length;
+
+            document.getElementById("contractEmployees").textContent =
+                employees.filter(emp => emp.type === "Contract").length;
+
+            document.getElementById("temporaryEmployees").textContent =
+                employees.filter(emp => emp.type === "Temporary").length;
+
+            document.getElementById("currentDate").textContent =
+                new Date().toLocaleDateString("en-IN", {
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric"
+                });
+
+        });
+    </script>
+<script src="auth.js"></script>
+</body>
+</html>
